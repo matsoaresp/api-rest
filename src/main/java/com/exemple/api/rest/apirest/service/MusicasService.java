@@ -13,7 +13,9 @@ public class MusicasService {
     private MusicasRepository musicasRepository;
 
     public Musica save(Musica musica){
-        return musicasRepository.save(musica);
+        Musica savedMusica = musicasRepository.save(musica);
+        // Re-fetch the entity to ensure all associations are fully loaded
+        return musicasRepository.findById(savedMusica.getId()).orElse(savedMusica);
     }
 
     public List<Musica> findAll(){

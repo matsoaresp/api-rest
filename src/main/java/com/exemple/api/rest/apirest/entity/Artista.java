@@ -1,5 +1,5 @@
 package com.exemple.api.rest.apirest.entity;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -20,11 +20,11 @@ public class Artista {
 
     String nome;
     @OneToMany(mappedBy = "artista")
-    @JsonManagedReference("artista-album")
+    @JsonIgnore
     private List<Album> albuns;
 
     @OneToMany(mappedBy = "artista")
-    @JsonManagedReference("artista-musica")
+    @JsonIgnore
     private List<Musica> musicas;
 
     @Override
