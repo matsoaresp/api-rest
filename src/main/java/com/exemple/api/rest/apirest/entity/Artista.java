@@ -19,11 +19,11 @@ public class Artista {
     private Long id;
 
     String nome;
-    @OneToMany(mappedBy = "artista")
+    @OneToMany(mappedBy = "artista", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private List<Album> albuns;
 
-    @OneToMany(mappedBy = "artista")
+    @OneToMany(mappedBy = "artista", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private List<Musica> musicas;
 

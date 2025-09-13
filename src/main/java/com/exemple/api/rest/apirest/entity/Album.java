@@ -1,10 +1,13 @@
 package com.exemple.api.rest.apirest.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.util.List;
 
 @Entity
 @Getter
@@ -22,6 +25,10 @@ public class Album {
     @ManyToOne
     @JoinColumn(name = "artista_id")
     private Artista artista;
+
+    @OneToMany(mappedBy = "album", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private List<Musica> musicas;
 
     @Override
     public String toString() {
