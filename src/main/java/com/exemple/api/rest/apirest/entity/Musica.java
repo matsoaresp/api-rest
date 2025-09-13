@@ -1,9 +1,12 @@
 package com.exemple.api.rest.apirest.entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import jakarta.persistence.*;
 
 @Entity
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 public class Musica {
 
     @Id
@@ -15,14 +18,14 @@ public class Musica {
     private Integer anoLancamento;
 
     @ManyToOne
-    @JoinColumn(name = "artista_id")
-    @JsonBackReference
+    @JoinColumn(name = "artista_id", nullable = false)
+    @JsonBackReference("musicas-artista")
     private Artista artista;
 
     @ManyToOne
-    @JoinColumn(name = "album_id")
+    @JoinColumn(name = "album_id", nullable = true)
     @JsonBackReference
-    private Album album;
+    private Album album; // Se quiser evitar loop, pode ignorar album na serialização também
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
